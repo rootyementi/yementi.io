@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Yementi.io — Premium Static Websites for Local Businesses</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:rgb(8,9,28);--nav-bg:rgba(10,11,38,.98);--card-bg:rgb(20,22,45);--accent:rgb(99,102,241);--accent-rose:rgb(213,75,182);--text:rgb(236,240,254);--text-muted:rgb(148,153,178)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow-x:hidden;font-family:'Rajdhani',sans-serif;background:var(--bg);color:var(--text);cursor:default;line-height:1.6}
+body>nav.navbar{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;padding:18px 5%;background:var(--nav-bg);backdrop-filter:blur(20px);z-index:1000;border-bottom:1px solid rgba(255,255,255,.06)}
+body>nav .nav-flex{display:flex;align-items:center;gap:clamp(14px,3.5vw,28px)}
+body>nav .logo{font-family:'Inter',sans-serif;font-size:min(1.6rem,5vw);font-weight:700;color:#fff;text-decoration:none;text-transform:uppercase;letter-spacing:1.5px}
+body>nav .nav-links{display:flex;gap:clamp(8px,2.5vw,18px);flex-wrap:wrap}
+body>nav .nav-link{text-decoration:none;color:hsla(230,15%,90%,.75);font-size:min(.85rem,2.2vw);font-weight:400;padding-bottom:4px;border-bottom:1.5px solid transparent;transition:border-color .2s ease,color .2s ease,text-shadow .2s ease}
+body>nav .nav-link:hover,body>nav .nav-link[data-target="hero"],body>nav .nav-link[data-target="demo-sites"]{color:#fff;border-color:var(--accent);text-shadow:0 0 35px rgba(99,102,241,.6)}
+body main[tabindex="-1"].main-content{min-height:calc(100vh - 180px);cursor:auto;overflow:hidden}
