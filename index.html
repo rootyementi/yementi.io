@@ -1,18 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Yementi.io — Premium Static Websites for Local Businesses</title>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:rgb(8,9,28);--nav-bg:rgba(10,11,38,.98);--card-bg:rgb(20,22,45);--accent:rgb(99,102,241);--accent-rose:rgb(213,75,182);--text:rgb(236,240,254);--text-muted:rgb(148,153,178)}
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%;overflow-x:hidden;font-family:'Rajdhani',sans-serif;background:var(--bg);color:var(--text);cursor:default;line-height:1.6}
-body>nav.navbar{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;padding:18px 5%;background:var(--nav-bg);backdrop-filter:blur(20px);z-index:1000;border-bottom:1px solid rgba(255,255,255,.06)}
-body>nav .nav-flex{display:flex;align-items:center;gap:clamp(14px,3.5vw,28px)}
-body>nav .logo{font-family:'Inter',sans-serif;font-size:min(1.6rem,5vw);font-weight:700;color:#fff;text-decoration:none;text-transform:uppercase;letter-spacing:1.5px}
-body>nav .nav-links{display:flex;gap:clamp(8px,2.5vw,18px);flex-wrap:wrap}
-body>nav .nav-link{text-decoration:none;color:hsla(230,15%,90%,.75);font-size:min(.85rem,2.2vw);font-weight:400;padding-bottom:4px;border-bottom:1.5px solid transparent;transition:border-color .2s ease,color .2s ease,text-shadow .2s ease}
-body>nav .nav-link:hover,body>nav .nav-link[data-target="hero"],body>nav .nav-link[data-target="demo-sites"]{color:#fff;border-color:var(--accent);text-shadow:0 0 35px rgba(99,102,241,.6)}
-body main[tabindex="-1"].main-content{min-height:calc(100vh - 180px);cursor:auto;overflow:hidden}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Website Builder - Yementi.io</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {--primary:#2563eb;--secondary:#1e40af;--accent:#f59e0b;--bg:#ffffff;--text:#1f2937;border-radius:8px} *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif } body{background:var(--bg);min-height:100vh;color:#1f2937;line-height:1.6 } .container{max-width:100%;margin:0 auto;padding:0 20px;text-align:center} nav{display:flex;justify-content:center;align-items:center;padding:20px 0;position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.98);backdrop-filter:blur(10px);border-bottom:1px solid #e5e7eb } .logo{font-size:24px;font-weight:700;color:#1f2937;text-decoration:none } .logo span{color:var(--primary) } .nav-links{display:flex;gap:20px;padding-left:40px } .btn{padding:14px 32px;border-radius:50px;font-weight:600;background:var(--primary);color:#fff;text-decoration:none;display:inline-block;transition:all 0.3s} .btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(37,99,235,.3) } .hero{background:linear-gradient(180deg,#f8fafc 0%,#eef2ff 100%);padding:100px 0 60px;text-align:center;position:relative;overflow:hidden } h1{font-size:48px;font-weight:700;margin-bottom:20px;line-height:1.2;color:#1f2937 } .hero p{font-size:18px;color:#6b7280;margin-bottom:40px;display:inline-block;max-width:600px } .features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;padding:60px 0;margin-top:40px } .feature-card{padding:36px;background:white;border-radius:16px;border:1px solid #e5e7eb;box-shadow:0 4px 16px rgba(0,0,0,.06);transition:all 0.3s;text-align:center } .feature-icon{width:64px;height:64px;margin:0 auto 20px;background:#eff6ff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--primary) } .feature-card h3{font-size:20px;margin-bottom:12px;color:#1f2937 } .feature-card p{color:#6b7280;max-width:240px;margin:0 auto } .browser-window{text-align:center;padding:40px 0;position:relative;display:flex;flex-direction:column;align-items:center;margin-top:20px;background:transparent } .browser-header{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid #e5e7eb;margin-bottom:10px;font-size:13px;color:#6b7280 } .window-dots{display:flex;gap:8px } .window-dot{width:12px;height:12px;border-radius:50%;cursor:pointer;background:#d1d5db} .window-dot.close{background:#ef4444 } .window-dot.minimize{background:#f59e0b } .window-dot.maximize{background:#10b981;border:2px solid #fff } .browser-bar{margin-bottom:-1px;padding:8px 16px;background:#1e293b;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.1);display:flex;align-items:center;font-size:13px;color:#a0aec0 } .browser-label{color:#fff;font-weight:500;margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis } /* AOS Animation */ [data-aos] {visibility:hidden;opacity:0;transition:opacity .6s ease-in-out } [data-aos].aos-animate {visibility:visible;opacity:1 } @media(max-width,768px){h1{font-size:32px}nav{flex-direction:column;gap:12px } .nav-links{padding-left:0;gap:12px;margin-top:12px }}
+  </style>
+</head>
+<body data-aos="fade-in">
+  <div class="container">
+    <!-- Navigation -->
+    <nav data-aos="fade-down" data-aos-delay="100">
+      <a href="#" class="logo">Yementi<span>.io</span></a>
+      <div class="nav-links">
+        <a href="#features" style="color:#4b5563;text-decoration:none;font-weight:500;">Features</a>
+        <a href="#pricing" style="color:#4b5563;text-decoration:none;font-weight:500;">Pricing</a>
+        <a href="#login" class="btn">Login</a>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" data-aos="fade-up">
+      <h1>Everything you need<br>to get online.</h1>
+      <p>Build your site, launch your domain, and host it all with simple, reliable tools. Create professional websites in minutes, not months.</p>
+      
+      <!-- Browser Window Mockup -->
+      <div class="browser-window" data-aos="flip-up" data-aos-delay="200">
+        <!-- Tab bar / window controls -->
+        <div class="browser-header">
+          <div class="window-dots">
+            <span class="window-dot close"></span>
+            <span class="window-dot minimize"></span>
+            <span class="window-dot maximize"></span>
+          </div>
+          <div class="browser-bar" style="background:#1e293b;border-radius:8px;display:flex;align-items:center;font-size:13px;color:#a0aec0;padding:6px 12px;">
+            <span style="color:#ef4444;margin-right:8px;">&times;</span>
+            <span style="color:#f59e0b;margin-right:8px;">_</span>
+            <span style="color:#10b981;margin-left:auto;">&#x2713;</span>
+          </div>
+        </div>
+        
+        <!-- Address bar -->
+        <div class="browser-bar" style="margin-bottom:-1px;background:#f8fafc;border-radius:8px;padding:6px 12px;box-shadow:none;display:flex;align-items:center;font-size:13px;color:#6b7280;">
+          <span style="color:#6b7280;margin-right:8px;">&#x1F512;</span>
+          <span style="margin-left:auto;color:#4b5563;font-weight:500;">https://www.yourdemosite.io</span>
+        </div>
+        
+        <!-- Browser content area -->
+        <div style="border:1px solid #e5e7eb;background:white;border-radius:8px;box-shadow:0 4px 16px rgba(37,99,235,.06);padding:24px;margin-bottom:-1px;" data-aos="zoom-in-up">
+          <p style="color:#2563eb;font-weight:600;font-size:18px;margin-top:0;">your website here</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="container">
+      <h2 style="font-size:32px;margin-bottom:16px;text-align:center;color:#1f2937;">Everything in one platform</h2>
+      <div class="features-grid">
+        <!-- Easy Builder -->
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="feature-icon">&#1F3A4;</div>
+          <h3>Drag & Drop Builder</h3>
+          <p>Create beautiful, responsive websites without any coding knowledge. Just drag, drop, and publish.</p>
+        </div>
+        
+        <!-- Fast Hosting -->
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="feature-icon">&#1F50B;</div>
+          <h3>Fast Global CDN</h3>
+          <p>Your site loads instantly worldwide with our high-performance edge network and 99.9% uptime.</p>
+        </div>
+        
+        <!-- Mobile Responsive -->
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="feature-icon">&#1F4F1;</div>
+          <h3>Mobile-First Design</h3>
+          <p>All templates look amazing on phones, tablets, and desktops. Your customers see what you designed.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" style="background:#f8f9fa;padding:80px 0;text-align:center;" data-aos="fade-up">
+      <h2 style="font-size:36px;margin-bottom:24px;color:#1f2937;">Simple, transparent pricing</h2>
+      <div style="display:flex;gap:32px;flex-wrap:wrap;justify-content:center;">
+        <div style="background:white;padding:40px;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.08);border:2px solid var(--primary);" data-aos="fade-up" data-aos-delay="100">
+          <h3 style="font-size:24px;margin-bottom:8px;color:#1f2937;">All-In-One Plan</h3>
+          <div style="font-size:56px;font-weight:700;color:#1f2937;line-height:1;">$29<span style="font-size:20px;color:#6b7280">/mo</span></div>
+          <p style="color:#6b7280;margin-bottom:24px;">Everything you need to host unlimited websites</p>
+          <ul style="list-style:none;text-align:left;display:inline-block;gap:12px;padding-left:0;color:#4b5563;font-size:14px;">
+            <li style="margin-bottom:8px;">&#x2713; Unlimited Website Hosting</li>
+            <li style="margin-bottom:8px;">&#x2713; Custom Domain Setup</li>
+            <li style="margin-bottom:8px;">&#x2713; Free SSL Security</li>
+            <li style="margin-bottom:8px;">&#x2713; Daily Automated Backups</li>
+            <li style="margin-bottom:8px;">&#x2713; Professional Email</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init({duration:800,once:true});</script>
+
+</body>
+</html>
