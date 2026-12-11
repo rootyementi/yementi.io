@@ -1,165 +1,839 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your Website Builder - Yementi.io</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {--primary:#2563eb;--secondary:#1e40af;--accent:#f59e0b;--bg:#ffffff;--text:#1f2937;border-radius:8px} *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif } body{background:var(--bg);min-height:100vh;color:#1f2937;line-height:1.6 } .container{max-width:100%;margin:0 auto;padding:0 20px;text-align:center} nav{display:flex;justify-content:center;align-items:center;padding:20px 0;position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.98);backdrop-filter:blur(10px);border-bottom:1px solid #e5e7eb } .logo{font-size:24px;font-weight:700;color:#1f2937;text-decoration:none } .logo span{color:var(--primary) } .nav-links{display:flex;gap:20px;padding-left:40px } .btn{padding:14px 32px;border-radius:50px;font-weight:600;background:var(--primary);color:#fff;text-decoration:none;display:inline-block;transition:all 0.3s} .btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(37,99,235,.3) } .hero{background:linear-gradient(180deg,#f8fafc 0%,#eef2ff 100%);padding:100px 0 60px;text-align:center;position:relative;overflow:hidden } h1{font-size:48px;font-weight:700;margin-bottom:20px;line-height:1.2;color:#1f2937 } .hero p{font-size:18px;color:#6b7280;margin-bottom:40px;display:inline-block;max-width:600px } .features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;padding:60px 0;margin-top:40px } .feature-card{padding:36px;background:white;border-radius:16px;border:1px solid #e5e7eb;box-shadow:0 4px 16px rgba(0,0,0,.06);transition:all 0.3s;text-align:center } .feature-icon{width:64px;height:64px;margin:0 auto 20px;background:#eff6ff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--primary) } .feature-card h3{font-size:20px;margin-bottom:12px;color:#1f2937 } .feature-card p{color:#6b7280;max-width:240px;margin:0 auto } .browser-window{text-align:center;padding:40px 0;position:relative;display:flex;flex-direction:column;align-items:center;margin-top:20px;background:transparent } .browser-header{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid #e5e7eb;margin-bottom:10px;font-size:13px;color:#6b7280 } .window-dots{display:flex;gap:8px } .window-dot{width:12px;height:12px;border-radius:50%;cursor:pointer;background:#d1d5db} .window-dot.close{background:#ef4444 } .window-dot.minimize{background:#f59e0b } .window-dot.maximize{background:#10b981;border:2px solid #fff } .browser-bar{margin-bottom:-1px;padding:8px 16px;background:#1e293b;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.1);display:flex;align-items:center;font-size:13px;color:#a0aec0 } .browser-label{color:#fff;font-weight:500;margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis } /* AOS Animation */ [data-aos] {visibility:hidden;opacity:0;transition:opacity .6s ease-in-out } [data-aos].aos-animate {visibility:visible;opacity:1 } @media(max-width,768px){h1{font-size:32px}nav{flex-direction:column;gap:12px } .nav-links{padding-left:0;gap:12px;margin-top:12px }}
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Yementi.io — Everything you need to get online. A beautiful website for your small business: services or menu, prices, hours, location, and contact. $15/month for new customers, hosting included." />
+<link rel="icon" href="data:," />
+<title>Yementi.io — Everything You Need to Get Online | $15/mo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFFFF;--bg-soft:#F7F9FC;--bg-blue:#EFF5FF;--ink:#0B1B33;--ink-2:#22344F;--muted:#5B6B82;--line:#E4EAF3;
+    --brand:#2563EB;--brand-strong:#1D4ED8;--teal:#0E9A8A;--violet:#7C3AED;
+    --flow:linear-gradient(100deg,#0E9A8A 0%,#0E7FB8 28%,#2563EB 52%,#6D4BD8 78%,#7C3AED 100%);
+    --radius:22px;--shadow:0 24px 60px rgba(15,40,90,.13);--shadow-sm:0 6px 28px rgba(15,40,90,.07);--shadow-xs:0 1px 4px rgba(15,40,90,.06);
+    --ease:cubic-bezier(.22,.8,.28,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.08;letter-spacing:-.015em;margin:0;color:var(--ink);font-weight:600}
+  p{margin:0}a{color:inherit}button,input,textarea{font:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  .section{padding:92px 0}.section-soft{background:var(--bg-soft)}
+  .kicker{font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+  .kicker::before{content:"";width:34px;height:3px;border-radius:99px;background:var(--flow);background-size:220% 100%;animation:flowShift 7s ease-in-out infinite alternate}
+  .kicker.center{justify-content:center}
+  .kicker.center::after{content:"";width:34px;height:3px;border-radius:99px;background:var(--flow);background-size:220% 100%;animation:flowShift 7s ease-in-out infinite alternate}
+  .section-title{font-size:clamp(2.15rem,4.6vw,3.15rem);max-width:680px}
+  .section-title em,.hero h1 em{font-style:italic;background:var(--flow);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:flowShift 8s ease-in-out infinite alternate}
+  .section-sub{color:var(--muted);font-size:1.1rem;line-height:1.7;max-width:640px;margin-top:16px}
+  .center{text-align:center}.center .section-title,.center .section-sub{margin-left:auto;margin-right:auto}
+
+  /* Living logo */
+  @keyframes flowShift{from{background-position:0% 50%}to{background-position:100% 50%}}
+  @keyframes discFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  @keyframes breathe{0%,100%{box-shadow:0 10px 30px rgba(37,99,235,.32),0 0 0 0 rgba(14,154,138,.18)}50%{box-shadow:0 14px 42px rgba(124,58,237,.36),0 0 0 12px rgba(37,99,235,0)}}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .logo{text-decoration:none;display:inline-flex;align-items:center;gap:12px;flex:none}
+  .logo-disc{position:relative;border-radius:50%;background:var(--flow);background-size:280% 280%;animation:discFlow 9s ease-in-out infinite,breathe 5s ease-in-out infinite;color:#fff;display:grid;place-items:center;font-family:"Fraunces",Georgia,serif;font-weight:700;line-height:1;flex:none;overflow:hidden}
+  .logo-disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 48%,transparent 62%);background-size:250% 100%;background-position:120% 0;transition:background-position .8s var(--ease)}
+  .logo:hover .logo-disc::after{background-position:-120% 0}
+  .logo-disc span{position:relative;z-index:1;text-shadow:0 1px 8px rgba(11,27,51,.25)}
+  .logo-word{font-weight:800;letter-spacing:.045em;line-height:1;background:var(--flow);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:flowShift 8s ease-in-out infinite alternate;white-space:nowrap}
+  .logo-nav .logo-disc{width:42px;height:42px;font-size:1.35rem;transition:transform .4s var(--ease)}
+  .logo-nav .logo-word{font-size:1.22rem}
+  header.scrolled .logo-nav .logo-disc{transform:scale(.88)}
+  .logo-hero-disc{width:118px;height:118px;font-size:3.6rem;animation:discFlow 9s ease-in-out infinite,breathe 5s ease-in-out infinite,floaty 6s ease-in-out infinite}
+  .logo-sig-disc{width:132px;height:132px;font-size:4rem;margin:0 auto;animation:discFlow 9s ease-in-out infinite,breathe 5s ease-in-out infinite,floaty 6s ease-in-out infinite}
+  .logo-sig-word{font-size:clamp(2rem,6vw,3.2rem);margin-top:22px;display:block}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:box-shadow .35s var(--ease),border-color .35s var(--ease),background .35s var(--ease)}
+  header.scrolled{border-bottom-color:var(--line);box-shadow:0 10px 34px rgba(15,40,90,.09);background:rgba(255,255,255,.94)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;transition:padding .35s var(--ease)}
+  header.scrolled .nav{padding:11px 0}
+  .nav-links{display:flex;gap:2px;align-items:center}
+  .nav-links a{text-decoration:none;font-weight:600;font-size:.95rem;padding:10px 13px;border-radius:999px;color:var(--ink-2);transition:color .2s,background .2s}
+  .nav-links a:hover{color:var(--brand);background:var(--bg-blue)}
+  .nav-links a.login-link{color:var(--ink);font-weight:700;border:1.5px solid var(--line);padding:10px 20px;margin-left:8px;background:#fff}
+  .nav-links a.login-link:hover{border-color:var(--brand);color:var(--brand);background:#fff}
+  .nav-links a.get-started-link{color:#fff;font-weight:700;padding:11px 22px;margin-left:8px;background:var(--flow);background-size:220% 100%;animation:flowShift 8s ease-in-out infinite alternate;box-shadow:0 8px 20px rgba(37,99,235,.30);transition:transform .2s var(--ease),box-shadow .2s}
+  .nav-links a.get-started-link:hover{color:#fff;transform:translateY(-1px);box-shadow:0 12px 26px rgba(37,99,235,.38)}
+  @media (max-width:860px){.nav-links a:not(.login-link):not(.get-started-link){display:none}}
+  @media (max-width:520px){.nav-links a.get-started-link{display:none}.logo-nav .logo-word{font-size:1.05rem}.logo-nav .logo-disc{width:38px;height:38px;font-size:1.2rem}.nav-links a.login-link{padding:9px 16px}}
+
+  /* Buttons */
+  .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:700;border-radius:999px;padding:15px 30px;border:1.5px solid transparent;cursor:pointer;overflow:hidden;transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s,color .22s;min-height:52px;text-align:center;will-change:transform}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{color:#fff;background:var(--flow);background-size:220% 100%;animation:flowShift 8s ease-in-out infinite alternate;box-shadow:0 12px 28px rgba(37,99,235,.32)}
+  .btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.4) 50%,transparent 66%);background-size:250% 100%;background-position:130% 0;transition:background-position .7s var(--ease);pointer-events:none}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(37,99,235,.40)}
+  .btn-primary:hover::after{background-position:-130% 0}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink);box-shadow:var(--shadow-xs)}
+  .btn-ghost:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+  .btn .arrow{transition:transform .25s var(--ease)}
+  .btn:hover .arrow{transform:translateX(4px)}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal[data-delay="1"]{transition-delay:.08s}.reveal[data-delay="2"]{transition-delay:.16s}
+  .reveal[data-delay="3"]{transition-delay:.24s}.reveal[data-delay="4"]{transition-delay:.32s}.reveal[data-delay="5"]{transition-delay:.4s}
+
+  /* Hero */
+  .hero{position:relative;padding:76px 0 96px;overflow:hidden;background:linear-gradient(180deg,#F4F9FF 0%,#FFFFFF 72%)}
+  .aurora{position:absolute;inset:-22% -12% auto -12%;height:640px;pointer-events:none;filter:blur(70px);opacity:.55}
+  .aurora i{position:absolute;border-radius:50%;display:block}
+  .aurora i:nth-child(1){width:520px;height:520px;left:2%;top:-180px;background:radial-gradient(circle,rgba(14,154,138,.5),transparent 68%);animation:drift1 16s ease-in-out infinite alternate}
+  .aurora i:nth-child(2){width:600px;height:600px;right:-4%;top:-220px;background:radial-gradient(circle,rgba(37,99,235,.45),transparent 68%);animation:drift2 19s ease-in-out infinite alternate}
+  .aurora i:nth-child(3){width:420px;height:420px;left:44%;top:60px;background:radial-gradient(circle,rgba(124,58,237,.34),transparent 68%);animation:drift1 22s ease-in-out infinite alternate-reverse}
+  @keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,44px) scale(1.12)}}
+  @keyframes drift2{from{transform:translate(0,0) scale(1.08)}to{transform:translate(-80px,52px) scale(.96)}}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.04fr .96fr;gap:56px;align-items:center}
+  @media (max-width:940px){.hero-grid{grid-template-columns:1fr;gap:52px}.hero{padding:52px 0 76px}}
+  .hero-badge{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid #D7E6FB;color:var(--ink-2);font-weight:700;font-size:.9rem;padding:9px 16px;border-radius:999px;margin-bottom:24px;box-shadow:var(--shadow-xs)}
+  .hero-badge .dot{width:9px;height:9px;border-radius:50%;background:var(--flow);background-size:220% 100%;animation:flowShift 6s ease-in-out infinite alternate,pulseDot 2.4s ease-in-out infinite;flex:none}
+  @keyframes pulseDot{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+  .hero h1{font-size:clamp(2.85rem,6.2vw,4.55rem)}
+  .hero-lede{font-size:1.2rem;color:var(--muted);margin-top:22px;max-width:540px;line-height:1.7}
+  .hero-lede strong{color:var(--ink)}
+  .hero-price-line{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:32px}
+  .hero-price{font-family:"Fraunces",Georgia,serif;font-size:clamp(3.4rem,7vw,4.8rem);font-weight:700;line-height:1;color:var(--ink)}
+  .hero-price small{font-size:1.15rem;font-weight:600;color:var(--muted);font-family:"Inter",sans-serif}
+  .hero-price-note{font-weight:800;background:var(--flow);background-size:220% 100%;animation:flowShift 8s ease-in-out infinite alternate;color:#fff;font-size:.86rem;padding:8px 15px;border-radius:999px;box-shadow:0 8px 18px rgba(37,99,235,.30);letter-spacing:.02em}
+  .hero-price-sub{color:var(--muted);font-weight:600;margin-top:10px}
+  .hero-price-sub s{color:#94A3B8}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .hero-ctas .btn{padding:16px 30px;font-size:1.03rem}
+  .hero-checks{list-style:none;margin:30px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 24px;color:var(--muted);font-weight:600;font-size:.96rem}
+  .hero-checks li{display:flex;gap:8px;align-items:center}
+  .check{color:var(--brand);font-weight:900}
+
+  /* Mock */
+  .mock-stage{position:relative;perspective:1200px}
+  .mock-tilt{transition:transform .45s var(--ease);transform-style:preserve-3d;will-change:transform}
+  .mock-float-anim{animation:floaty 7s ease-in-out infinite}
+  .mock{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+  .mock-bar{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line);background:var(--bg-soft)}
+  .mock-bar i{width:11px;height:11px;border-radius:50%;background:#CBD5E1;display:block;flex:none}
+  .mock-bar i:nth-child(1){background:#FCA5A5}.mock-bar i:nth-child(2){background:#FCD34D}.mock-bar i:nth-child(3){background:#6EE7B7}
+  .mock-url{margin-left:8px;flex:1;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:.82rem;font-weight:600;color:var(--muted);padding:6px 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mock-url b{color:var(--brand)}
+  .mock-body{padding:22px}
+  .mock-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0B1B33,#12315E);color:#fff;border-radius:16px;padding:26px}
+  .mock-hero::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;right:-110px;top:-130px;background:radial-gradient(circle,rgba(37,99,235,.55),transparent 68%)}
+  .mock-hero .mh-kicker{position:relative;z-index:1;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+  .mock-hero h3{position:relative;z-index:1;font-size:1.55rem;margin-top:7px;color:#fff}
+  .mock-hero p{position:relative;z-index:1;font-size:.92rem;opacity:.87;margin-top:7px;max-width:340px}
+  .mock-hero .mh-btn{position:relative;z-index:1;display:inline-block;margin-top:16px;background:var(--flow);background-size:220% 100%;animation:flowShift 8s ease-in-out infinite alternate;color:#fff;font-weight:800;font-size:.86rem;padding:10px 18px;border-radius:999px}
+  .mock-rows{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  @media (max-width:460px){.mock-rows{grid-template-columns:1fr}}
+  .mock-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s}
+  .mock-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm);border-color:#C9DBF8}
+  .mock-card h4{margin:0 0 7px;font-size:.9rem;color:var(--ink)}
+  .mock-card p,.mock-card li{font-size:.84rem;color:var(--muted)}
+  .mock-card ul{margin:0;padding-left:17px}
+  .mock-card .row{display:flex;justify-content:space-between;gap:10px;font-size:.84rem;color:var(--muted);padding:3px 0}
+  .mock-card .row b{color:var(--ink);text-align:right}
+  .hero-disc-wrap{position:absolute;top:-46px;right:-14px;z-index:3;text-align:center}
+  .hero-disc-wrap .disc-caption{margin-top:10px;font-size:.78rem;font-weight:800;letter-spacing:.12em;color:var(--muted)}
+  @media (max-width:940px){.hero-disc-wrap{top:-40px;right:6px}.logo-hero-disc{width:96px;height:96px;font-size:2.9rem}}
+  @media (max-width:480px){.hero-disc-wrap{top:-34px;right:2px}.logo-hero-disc{width:78px;height:78px;font-size:2.35rem}.hero-disc-wrap .disc-caption{display:none}}
+  .mock-chip{position:absolute;left:-16px;bottom:-22px;z-index:3;background:#fff;border:1px solid #D7E6FB;border-radius:18px;padding:15px 19px;box-shadow:var(--shadow);max-width:264px;animation:floaty 6s ease-in-out infinite;animation-delay:1.2s}
+  .mock-chip strong{font-family:"Fraunces",Georgia,serif;display:block;font-size:1.02rem;line-height:1.3;color:var(--ink)}
+  .mock-chip span{font-size:.84rem;font-weight:600;color:var(--muted)}
+  .mock-chip .chip-bar{height:4px;border-radius:99px;background:var(--flow);background-size:220% 100%;animation:flowShift 7s ease-in-out infinite alternate;margin-bottom:11px}
+  @media (max-width:560px){.mock-chip{position:static;margin-top:18px;max-width:none;animation:none}}
+
+  .flow-line{height:4px;border-radius:99px;background:var(--flow);background-size:220% 100%;animation:flowShift 9s ease-in-out infinite alternate;opacity:.85}
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+  .strip-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:34px 0;text-align:center}
+  @media (max-width:760px){.strip-inner{grid-template-columns:1fr 1fr}}
+  .strip-item .num{font-family:"Fraunces",Georgia,serif;font-size:2.35rem;font-weight:700;line-height:1;background:var(--flow);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:flowShift 8s ease-in-out infinite alternate}
+  .strip-item strong{display:block;font-size:1rem;color:var(--ink);margin-top:7px}
+  .strip-item span{color:var(--muted);font-size:.9rem}
+
+  /* Cards */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px}
+  @media (max-width:900px){.grid-3{grid-template-columns:1fr 1fr}}
+  @media (max-width:580px){.grid-3{grid-template-columns:1fr}}
+  .card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow-sm);overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--flow);background-size:220% 100%;animation:flowShift 8s ease-in-out infinite alternate;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#C9DBF8}
+  .card:hover::before{transform:scaleX(1)}
+  .card .icon{width:52px;height:52px;border-radius:16px;background:var(--bg-blue);display:grid;place-items:center;margin-bottom:19px;color:var(--brand);transition:transform .3s var(--ease),background .3s,color .3s}
+  .card:hover .icon{transform:translateY(-2px) rotate(-4deg) scale(1.06);background:var(--flow);background-size:220% 100%;color:#fff}
+  .card h3{font-size:1.32rem}
+  .card p{color:var(--muted);margin-top:10px;font-size:.99rem;line-height:1.68}
+  .card .tag{display:inline-block;margin-top:15px;font-size:.8rem;font-weight:800;color:var(--brand-strong);background:var(--bg-blue);border:1px solid #CFE1FB;padding:5px 12px;border-radius:999px}
+
+  /* Preview */
+  .preview-shell{margin-top:46px;background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);overflow:hidden}
+  .preview-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:20px 22px 0;justify-content:center}
+  .tab-btn{border:1.5px solid var(--line);background:#fff;color:var(--ink-2);font-weight:700;padding:12px 24px;border-radius:999px;cursor:pointer;min-height:48px;transition:transform .2s var(--ease),box-shadow .2s,color .2s,border-color .2s}
+  .tab-btn:hover{transform:translateY(-2px);border-color:var(--brand);color:var(--brand);box-shadow:var(--shadow-sm)}
+  .tab-btn[aria-selected="true"]{color:#fff;border-color:transparent;background:var(--flow);background-size:220% 100%;animation:flowShift 8s ease-in-out infinite alternate;box-shadow:0 10px 24px rgba(37,99,235,.32)}
+  .preview-note{text-align:center;color:var(--muted);font-size:.9rem;font-weight:600;padding:14px 22px 0}
+  .preview-stage{padding:24px}
+  @media (max-width:560px){.preview-stage{padding:16px}.preview-tabs{padding:16px 14px 0}.tab-btn{padding:11px 18px}}
+  .preview-panel{display:none}
+  .preview-panel.active{display:block;animation:panelIn .55s var(--ease)}
+  @keyframes panelIn{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:none}}
+  .site-mock{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff}
+  .site-hero{padding:36px 34px;color:#fff;position:relative;overflow:hidden}
+  .site-hero::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;right:-120px;top:-150px;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 68%)}
+  .site-hero.cafe{background:linear-gradient(125deg,#3B2416,#7A4A2B)}
+  .site-hero.salon{background:linear-gradient(125deg,#2A1745,#7C3AED)}
+  .site-hero.trades{background:linear-gradient(125deg,#0B1B33,#2563EB)}
+  .site-hero .s-kicker{position:relative;z-index:1;font-size:.72rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;opacity:.8}
+  .site-hero h3{position:relative;z-index:1;color:#fff;font-size:clamp(1.7rem,4vw,2.35rem);margin-top:8px}
+  .site-hero p{position:relative;z-index:1;opacity:.9;margin-top:9px;max-width:460px}
+  .site-hero .s-btn{position:relative;z-index:1;display:inline-block;margin-top:18px;background:#fff;color:var(--ink);font-weight:800;font-size:.88rem;padding:11px 20px;border-radius:999px;transition:transform .2s var(--ease)}
+  .site-hero .s-btn:hover{transform:translateY(-2px)}
+  .site-cols{display:grid;grid-template-columns:1.15fr .85fr}
+  @media (max-width:680px){.site-cols{grid-template-columns:1fr}}
+  .site-col{padding:26px 30px}
+  .site-col + .site-col{border-left:1px solid var(--line);background:var(--bg-soft)}
+  @media (max-width:680px){.site-col + .site-col{border-left:none;border-top:1px solid var(--line)}}
+  .site-col h4{margin:0 0 14px;font-size:.82rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .menu-row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.96rem}
+  .menu-row:last-child{border-bottom:none}
+  .menu-row span{color:var(--ink-2);font-weight:600}
+  .menu-row small{display:block;color:var(--muted);font-weight:500}
+  .menu-row b{color:var(--ink);white-space:nowrap}
+  .info-row{display:flex;justify-content:space-between;gap:14px;padding:7px 0;font-size:.94rem;color:var(--muted);font-weight:600}
+  .info-row b{color:var(--ink);text-align:right}
+  .preview-cta{text-align:center;padding:4px 24px 30px}
+  .preview-cta p{color:var(--muted);font-weight:600;margin-bottom:16px}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px}
+  @media (max-width:860px){.steps{grid-template-columns:1fr}}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow-sm);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+  .step:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .step-num{width:52px;height:52px;border-radius:50%;background:var(--flow);background-size:240% 240%;animation:discFlow 9s ease-in-out infinite;color:#fff;font-family:"Fraunces",Georgia,serif;font-weight:700;display:grid;place-items:center;font-size:1.35rem;margin-bottom:18px;box-shadow:0 10px 22px rgba(37,99,235,.30);transition:transform .3s var(--ease)}
+  .step:hover .step-num{transform:scale(1.1) rotate(-5deg)}
+  .step h3{font-size:1.38rem}
+  .step p{color:var(--muted);margin-top:10px;line-height:1.68}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:11px 19px;font-weight:700;font-size:.95rem;color:var(--ink-2);box-shadow:var(--shadow-xs);cursor:default;transition:transform .22s var(--ease),border-color .22s,color .22s,box-shadow .22s}
+  .chip:hover{transform:translateY(-3px);border-color:var(--brand);color:var(--brand);box-shadow:var(--shadow-sm)}
+
+  /* Pricing */
+  .pricing-wrap{max-width:780px;margin:48px auto 0}
+  .price-card{background:#fff;border:1px solid #C9DBF8;border-radius:30px;overflow:hidden;box-shadow:0 30px 70px rgba(37,99,235,.16);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+  .price-card:hover{transform:translateY(-4px);box-shadow:0 38px 84px rgba(37,99,235,.22)}
+  .price-top{position:relative;background:var(--bg-blue);color:var(--ink);padding:30px 32px;text-align:center;border-bottom:1px solid #D7E6FB;overflow:hidden}
+  .price-top::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--flow);background-size:220% 100%;animation:flowShift 8s ease-in-out infinite alternate}
+  .price-top .plan{font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:.9rem;color:var(--brand-strong)}
+  .price-top .for{margin-top:7px;font-weight:600;color:var(--muted)}
+  .price-main{padding:40px 32px 8px;text-align:center}
+  .price-was{color:var(--muted);font-weight:700;font-size:1.06rem}
+  .price-huge{font-family:"Fraunces",Georgia,serif;font-weight:700;line-height:.95;display:flex;align-items:flex-start;justify-content:center;gap:5px;margin-top:8px}
+  .price-huge .dollar{font-size:clamp(2.3rem,6vw,3.3rem);margin-top:16px;background:var(--flow);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:flowShift 8s ease-in-out infinite alternate}
+  .price-huge .amount{font-size:clamp(6.2rem,18vw,8.8rem);color:var(--ink);letter-spacing:-.03em}
+  .price-huge .per{font-size:1.3rem;font-weight:700;color:var(--muted);align-self:flex-end;padding-bottom:18px;font-family:"Inter",sans-serif}
+  .price-save{display:inline-block;margin-top:14px;background:var(--flow);background-size:220% 100%;animation:flowShift 8s ease-in-out infinite alternate;color:#fff;font-weight:800;padding:9px 18px;border-radius:999px;font-size:.96rem;box-shadow:0 8px 18px rgba(37,99,235,.30)}
+  .price-note{color:var(--muted);margin-top:18px;font-size:1rem}
+  .price-note strong{color:var(--ink)}
+  .includes{padding:32px 36px 8px}
+  .includes ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:15px 28px}
+  @media (max-width:580px){.includes ul{grid-template-columns:1fr}.includes{padding:26px 24px 4px}.price-main{padding:32px 20px 4px}.price-top{padding:26px 20px}}
+  .includes li{display:flex;gap:11px;font-weight:700;align-items:flex-start;color:var(--ink-2);transition:transform .2s var(--ease)}
+  .includes li:hover{transform:translateX(4px)}
+  .includes .check{flex:none;margin-top:1px}
+  .includes small{display:block;color:var(--muted);font-weight:500}
+  .price-cta{padding:30px 32px 38px;text-align:center}
+  @media (max-width:580px){.price-cta{padding:24px}}
+  .price-cta .btn{width:100%;max-width:440px;padding:17px 24px;font-size:1.09rem}
+  .price-fine{color:var(--muted);font-size:.89rem;margin-top:15px}
+  .price-under{text-align:center;color:var(--muted);margin-top:24px;font-size:1rem}
+  .price-under strong{color:var(--ink)}
+
+  /* FAQ */
+  .faq{max-width:780px;margin:42px auto 0;display:grid;gap:13px}
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-xs);overflow:hidden;transition:border-color .25s,box-shadow .25s var(--ease)}
+  .faq-item:hover{border-color:#C9DBF8;box-shadow:var(--shadow-sm)}
+  .faq-item.open{border-color:#A9C6F5;box-shadow:var(--shadow-sm)}
+  .faq-q{width:100%;background:none;border:none;cursor:pointer;text-align:left;font-family:"Fraunces",Georgia,serif;font-size:1.18rem;font-weight:600;color:var(--ink);padding:21px 24px;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px}
+  .faq-icon{flex:none;width:34px;height:34px;border-radius:50%;background:var(--bg-blue);color:var(--brand);display:grid;place-items:center;font-family:"Inter",sans-serif;font-size:1.25rem;font-weight:800;transition:transform .35s var(--ease),background .3s,color .3s}
+  .faq-item.open .faq-icon{transform:rotate(45deg);background:var(--flow);background-size:220% 100%;color:#fff}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .45s var(--ease)}
+  .faq-a p{color:var(--muted);padding:0 24px 23px;line-height:1.72}
+
+  /* Signature + contact */
+  .signature{position:relative;text-align:center;padding:96px 0 8px;overflow:hidden}
+  .signature .aurora{height:460px;opacity:.5}
+  .signature-inner{position:relative}
+  .signature p{color:var(--muted);font-size:1.12rem;max-width:560px;margin:18px auto 0;line-height:1.7}
+  .contact-band{position:relative;margin-top:56px;background:linear-gradient(140deg,#0B1B33 0%,#10294E 58%,#1B2A5E 100%);border-radius:30px;padding:52px;color:#DCE6F5;display:grid;grid-template-columns:1fr 1fr;gap:46px;box-shadow:var(--shadow);overflow:hidden}
+  .contact-band::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--flow);background-size:220% 100%;animation:flowShift 8s ease-in-out infinite alternate}
+  .contact-band::after{content:"";position:absolute;width:460px;height:460px;border-radius:50%;left:-180px;bottom:-260px;background:radial-gradient(circle,rgba(14,154,138,.35),transparent 68%);pointer-events:none}
+  @media (max-width:900px){.contact-band{grid-template-columns:1fr;padding:38px 26px}}
+  .contact-copy{position:relative;z-index:1}
+  .contact-band h2{color:#fff;font-size:clamp(2rem,4.2vw,2.7rem)}
+  .contact-band h2 em{font-style:italic;background:linear-gradient(100deg,#2DD4BF,#60A5FA,#A78BFA);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:flowShift 8s ease-in-out infinite alternate}
+  .contact-band .lede{color:#B9C9E2;margin-top:16px;font-size:1.07rem;line-height:1.72}
+  .contact-points{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
+  .contact-points li{display:flex;gap:11px;font-weight:600;color:#fff;align-items:flex-start}
+  .contact-points span{color:#B9C9E2;font-weight:500}
+  .contact-points .check{color:#5EEAD4}
+  .form{position:relative;z-index:1;background:#fff;color:var(--ink);border-radius:22px;padding:30px;box-shadow:0 18px 44px rgba(0,0,0,.24)}
+  .form h3{font-size:1.45rem}
+  .form>p{color:var(--muted);font-size:.95rem;margin-top:7px}
+  .field{margin-top:17px}
+  .field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:7px;color:var(--ink)}
+  .field input,.field textarea{width:100%;border:1.5px solid #D5DEEA;border-radius:12px;padding:13px 15px;background:#fff;color:var(--ink);min-height:50px;transition:border-color .2s,box-shadow .2s}
+  .field textarea{min-height:98px;resize:vertical}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(37,99,235,.14)}
+  .field input:hover,.field textarea:hover{border-color:#A9C6F5}
+  .form .btn{width:100%;margin-top:22px;padding:16px;font-size:1.04rem}
+  .form-success{display:none;margin-top:18px;background:var(--bg-blue);border:1px solid #CFE1FB;border-radius:16px;padding:20px;text-align:center}
+  .form-success.show{display:block;animation:panelIn .5s var(--ease)}
+  .success-disc{width:56px;height:56px;font-size:1.7rem;margin:0 auto 12px}
+  .form-success strong{font-family:"Fraunces",Georgia,serif;font-size:1.22rem;color:var(--ink);display:block}
+  .form-success p{color:var(--muted);font-size:.94rem;margin-top:7px;line-height:1.65}
+  .form-success pre{white-space:pre-wrap;text-align:left;font-family:inherit;font-size:.92rem;margin:15px 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--ink-2)}
+  .copy-btn{background:#fff;color:var(--brand-strong);border:1.5px solid #A9C6F5;border-radius:999px;padding:11px 20px;font-weight:800;cursor:pointer;min-height:46px;transition:transform .2s var(--ease),background .2s,color .2s}
+  .copy-btn:hover{transform:translateY(-2px);background:var(--brand);color:#fff}
+  .copy-note{font-size:.86rem;color:var(--muted);margin-top:10px}
+
+  footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:46px 0 52px;margin-top:96px}
+  .footer-inner{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+  .footer-inner p{color:var(--muted);font-size:.94rem;max-width:440px;margin-top:13px;line-height:1.68}
+  .logo-foot .logo-disc{width:40px;height:40px;font-size:1.28rem}
+  .logo-foot .logo-word{font-size:1.14rem}
+  .footer-links{display:flex;gap:6px;flex-wrap:wrap}
+  .footer-links a{text-decoration:none;font-weight:600;color:var(--muted);padding:10px 13px;border-radius:999px;transition:color .2s,background .2s}
+  .footer-links a:hover{color:var(--brand);background:var(--bg-blue)}
+  .footer-base{color:#8494AC;font-size:.86rem;margin-top:30px}
+
+  /* Viewport containment: grid/flex children must be allowed to shrink
+     below their content size, or one nowrap element (the mock URL bar)
+     forces the whole hero column wider than a phone screen. */
+  .hero-grid{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr)}
+  .strip-inner{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .site-cols{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+  .includes ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .contact-band{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .mock-rows{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .hero-grid>*,.strip-inner>*,.grid-3>*,.steps>*,.site-cols>*,.contact-band>*,
+  .mock-stage,.mock-tilt,.mock-float-anim,.mock,.mock-body,.mock-card,
+  .hero-price-line>*,.hero-ctas>*,.hero-checks li,.nav>*,.nav-links>*,
+  .menu-row>*,.info-row>*,.includes li>*{min-width:0}
+  .mock-url{min-width:0}
+  .hero-lede{max-width:min(540px,100%);overflow-wrap:break-word}
+  .section-title{max-width:min(680px,100%)}
+  .section-sub{max-width:min(640px,100%)}
+  h1,h2,h3{overflow-wrap:break-word}
+  .hero-badge{max-width:100%;flex-wrap:wrap}
+  .hero-price-note{max-width:100%;text-align:center}
+  .hero-ctas .btn{max-width:100%}
+  .mock-chip{max-width:min(264px,100%)}
+  @media (max-width:940px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:900px){
+    .grid-3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .contact-band{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:760px){.strip-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+  @media (max-width:680px){.site-cols{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:580px){
+    .grid-3{grid-template-columns:minmax(0,1fr)}
+    .includes ul{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:560px){
+    .hero h1{font-size:clamp(2.5rem,11.5vw,2.85rem)}
+    .hero-lede{font-size:1.08rem}
+    .hero-price{font-size:clamp(2.75rem,12.5vw,3.4rem)}
+    .hero-price-note{font-size:.8rem;padding:7px 12px}
+    .hero-ctas .btn{flex:1 1 100%;white-space:normal}
+    .mock-body{padding:16px}
+    .mock-hero{padding:22px}
+    .site-hero{padding:30px 24px}
+    .site-col{padding:22px 20px}
+  }
+  @media (max-width:460px){.mock-rows{grid-template-columns:minmax(0,1fr)}}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    .reveal{opacity:1;transform:none}
+    .mock-float-anim,.mock-chip{animation:none}
+  }
+</style>
 </head>
-<body data-aos="fade-in">
-  <div class="container">
-    <!-- Navigation -->
-    <nav data-aos="fade-down" data-aos-delay="100">
-      <a href="#" class="logo">Yementi<span>.io</span></a>
-      <div class="nav-links">
-        <a href="#features" style="color:#4b5563;text-decoration:none;font-weight:500;">Features</a>
-        <a href="#pricing" style="color:#4b5563;text-decoration:none;font-weight:500;">Pricing</a>
-        <a href="#login" class="btn">Login</a>
-      </div>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap nav">
+    <a class="logo logo-nav" href="#top" aria-label="Yementi.io home"><span class="logo-disc" aria-hidden="true"><span>Y</span></span><span class="logo-word">YEMENTI.IO</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#included">What's included</a>
+      <a href="#preview">Preview</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">Questions</a>
+      <a class="login-link" href="https://yementi.io/login">Log In</a>
+      <a class="get-started-link" href="#get-started">Get Started</a>
     </nav>
+  </div>
+</header>
 
-    <!-- Hero Section -->
-    <section class="hero" data-aos="fade-up">
-      <h1>Everything you need<br>to get online.</h1>
-      <p>Build your site, launch your domain, and host it all with simple, reliable tools. Create professional websites in minutes, not months.</p>
-      
-      <!-- Browser Window Mockup -->
-      <div class="browser-window" data-aos="flip-up" data-aos-delay="200">
-        <!-- Tab bar / window controls -->
-        <div class="browser-header">
-          <div class="window-dots">
-            <span class="window-dot close"></span>
-            <span class="window-dot minimize"></span>
-            <span class="window-dot maximize"></span>
-          </div>
-          <div class="browser-bar" style="background:#1e293b;border-radius:8px;display:flex;align-items:center;font-size:13px;color:#a0aec0;padding:6px 12px;">
-            <span style="color:#ef4444;margin-right:8px;">&times;</span>
-            <span style="color:#f59e0b;margin-right:8px;">_</span>
-            <span style="color:#10b981;margin-left:auto;">&#x2713;</span>
-          </div>
+<main id="top">
+  <section class="hero">
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-badge reveal in"><span class="dot"></span> For small businesses everywhere</span>
+        <h1 class="reveal in" data-delay="1">Everything you need to <em>get online.</em></h1>
+        <p class="hero-lede reveal in" data-delay="2">A beautiful website for your business — your services or menu, prices, hours, location, and contact info, <strong>all on one link</strong> your customers can actually find.</p>
+        <div class="hero-price-line reveal in" data-delay="3">
+          <span class="hero-price">$15<small>/month</small></span>
+          <span class="hero-price-note">★ New Customer</span>
         </div>
-        
-        <!-- Address bar -->
-        <div class="browser-bar" style="margin-bottom:-1px;background:#f8fafc;border-radius:8px;padding:6px 12px;box-shadow:none;display:flex;align-items:center;font-size:13px;color:#6b7280;">
-          <span style="color:#6b7280;margin-right:8px;">&#x1F512;</span>
-          <span style="margin-left:auto;color:#4b5563;font-weight:500;">https://www.yourdemosite.io</span>
+        <p class="hero-price-sub reveal in" data-delay="3">All-In-One Plan &middot; Regularly <s>$29/month</s> &middot; Hosting included</p>
+        <div class="hero-ctas reveal in" data-delay="4">
+          <a class="btn btn-primary magnetic" href="#get-started">Get Started — $15/mo <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost magnetic" href="#preview">See what yours could look like</a>
         </div>
-        
-        <!-- Browser content area -->
-        <div style="border:1px solid #e5e7eb;background:white;border-radius:8px;box-shadow:0 4px 16px rgba(37,99,235,.06);padding:24px;margin-bottom:-1px;" data-aos="zoom-in-up">
-          <p style="color:#2563eb;font-weight:600;font-size:18px;margin-top:0;">your website here</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Last Drop Coffee Client Showcase -->
-    <section style="background:linear-gradient(180deg,#f8fafc 0%,#f5f7fa 100%);padding:72px 24px;text-align:center;" data-aos="fade-up">
-      <h2 style="font-size:36px;margin-bottom:0px;color:#1f2937;">Featured Client: Last Drop Coffee</h2>
-      <p style="font-size:15px;color:#6b7280;margin-top:4px;">Premium coffee shop website built with our AI builder • $29/mo hosting demo</p>
-      
-      <!-- Portfolio Grid -->
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:24px;max-width:1200px;margin:36px auto;">
-        <div style="border-radius:16px;background:white;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.06);" data-aos="zoom-in-up">
-          <img src="https://images.unsplash.com/photo-1511537632536-b7a4896d46a4" style="width:100%;height:360px;object-fit:cover;">
-          <div style="padding:16px;background:#1f2937;">
-            <h3 style="color:#fff;font-size:14px;margin-bottom:2px;">☕ Artistic Latte</h3>
-            <p style="color:#a0aec0;font-size:12px;">$15.00 • Monthly special</p>
-          </div>
-        </div>
-
-        <div style="border-radius:16px;background:white;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.06);" data-aos="zoom-in-up">
-          <img src="https://images.unsplash.com/photo-1495474472287-4d71dpdd45e5" style="width:100%;height:360px;object-fit:cover;">
-          <div style="padding:16px;background:#1f293b;">
-            <h3 style="color:#fff;font-size:14px;margin-bottom:2px;">☕ Premium Arabica</h3>
-            <p style="color:#a0aec0;font-size:12px;">$14.50 • Single-origin estate</p>
-          </div>
-        </div>
-
-        <div style="border-radius:16px;background:white;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.06);" data-aos="zoom-in-up">
-          <img src="https://images.unsplash.com/photo-1563819744-a3ebc366fba6" style="width:100%;height:360px;object-fit:cover;">
-          <div style="padding:16px;background:#2d3748;">
-            <h3 style="color:#fff;font-size:14px;margin-bottom:2px;">🏠 House Blend Brewing</h3>
-            <p style="color:#a0aec0;font-size:12px;">$12.95 • Small batch roasting</p>
-          </div>
-        </div>
-
-        <div style="border-radius:16px;background:white;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.06);" data-aos="zoom-in-up">
-          <img src="https://images.unsplash.com/photo-1554118811-1eac0539a20f" style="width:100%;height:360px;object-fit:cover;">
-          <div style="padding:16px;background:#1f2937;">
-            <h3 style="color:#fff;font-size:14px;margin-bottom:2px;">📍 Downtown Iva WiFi Lounge</h3>
-            <p style="color:#a0aec0;font-size:12px;">WiFi café & meetups</p>
-          </div>
-        </div>
-
-        <div style="border-radius:16px;background:white;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.06);" data-aos="zoom-in-up">
-          <img src="https://images.unsplash.com/photo-1623958287060-ea64cbbe5c11" style="width:100%;height:360px;object-fit:cover;">
-          <div style="padding:16px;background:#1f2937;">
-            <h3 style="color:#fff;font-size:14px;margin-bottom:2px;">🥐 Fresh Pastries</h3>
-            <p style="color:#a0aec0;font-size:12px;">Berry cake, cinnamon rolls • $13.50</p>
-          </div>
-        </div>
-
-        <div style="border-radius:16px;background:white;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.06);" data-aos="zoom-in-up">
-          <img src="https://images.unsplash.com/photo-1495474282296-1a1993dddaec" style="width:100%;height:360px;object-fit:cover;">
-          <div style="padding:16px;background:#1f2937;">
-            <h3 style="color:#fff;font-size:14px;margin-bottom:2px;">🔥 Pour Over Coffee</h3>
-            <p style="color:#a0aec0;font-size:12px;">$16.00 • Artisan single origin</p>
-          </div>
-        </div>
-
+        <ul class="hero-checks reveal in" data-delay="5">
+          <li><span class="check">✓</span> Ready by tomorrow</li>
+          <li><span class="check">✓</span> Hosting included</li>
+          <li><span class="check">✓</span> Built to show up on Google</li>
+          <li><span class="check">✓</span> No tech skills needed</li>
+        </ul>
       </div>
 
-    </section>
-
-    <style>/* Portfolio section animations */ [data-aos=zoom-in-up]{animation: fadeInUp .8s ease;}[data-aos=zoom-in-up].aos-animate{opacity:1;transform:translate3d(0,0,0)}@keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0))}</style>
-
-    <!-- Pricing Section -->
-    <section id="pricing" style="background:#f8f9fa;padding:80px 0;text-align:center;" data-aos="fade-up">
-        
-        <!-- Fast Hosting -->
-        <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
-          <div class="feature-icon">&#1F50B;</div>
-          <h3>Fast Global CDN</h3>
-          <p>Your site loads instantly worldwide with our high-performance edge network and 99.9% uptime.</p>
+      <div class="mock-stage reveal in" data-delay="2" id="mockStage">
+        <div class="hero-disc-wrap" aria-hidden="true">
+          <div class="logo-disc logo-hero-disc"><span>Y</span></div>
+          <div class="disc-caption">YEMENTI.IO</div>
         </div>
-        
-        <!-- Mobile Responsive -->
-        <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
-          <div class="feature-icon">&#1F4F1;</div>
-          <h3>Mobile-First Design</h3>
-          <p>All templates look amazing on phones, tablets, and desktops. Your customers see what you designed.</p>
+        <div class="mock-tilt" id="mockTilt">
+          <div class="mock-float-anim">
+            <div class="mock" aria-hidden="true">
+              <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">🔒 <b>yourbusiness</b>.com — your one link</span></div>
+              <div class="mock-body">
+                <div class="mock-hero">
+                  <div class="mh-kicker">Welcome in</div>
+                  <h3>Your Business Name</h3>
+                  <p>What you do, who you do it for, and why folks love it — right up front, beautifully.</p>
+                  <span class="mh-btn">See Services &amp; Prices</span>
+                </div>
+                <div class="mock-rows">
+                  <div class="mock-card">
+                    <h4>Services &amp; Prices</h4>
+                    <ul><li>Your services or menu</li><li>Clear, honest prices</li><li>Photos of your work</li></ul>
+                  </div>
+                  <div class="mock-card">
+                    <h4>Hours &amp; Location</h4>
+                    <div class="row"><span>Mon – Fri</span><b>9am – 6pm</b></div>
+                    <div class="row"><span>Saturday</span><b>9am – 2pm</b></div>
+                    <div class="row"><span>Find us</span><b>Right in town</b></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Pricing Section -->
-    <section id="pricing" style="background:#f8f9fa;padding:80px 0;text-align:center;" data-aos="fade-up">
-      <h2 style="font-size:36px;margin-bottom:24px;color:#1f2937;">Simple, transparent pricing</h2>
-      <div style="display:flex;gap:32px;flex-wrap:wrap;justify-content:center;">
-        <div style="background:white;padding:40px;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.08);border:2px solid var(--primary);" data-aos="fade-up" data-aos-delay="100">
-          <h3 style="font-size:24px;margin-bottom:8px;color:#1f2937;">All-In-One Plan</h3>
-          <div style="font-size:56px;font-weight:700;color:#1f2937;line-height:1;">$29<span style="font-size:20px;color:#6b7280">/mo</span></div>
-          <p style="color:#6b7280;margin-bottom:24px;">Everything you need to host unlimited websites</p>
-          <ul style="list-style:none;text-align:left;display:inline-block;gap:12px;padding-left:0;color:#4b5563;font-size:14px;">
-            <li style="margin-bottom:8px;">&#x2713; Unlimited Website Hosting</li>
-            <li style="margin-bottom:8px;">&#x2713; Custom Domain Setup</li>
-            <li style="margin-bottom:8px;">&#x2713; Free SSL Security</li>
-            <li style="margin-bottom:8px;">&#x2713; Daily Automated Backups</li>
-            <li style="margin-bottom:8px;">&#x2713; Professional Email</li>
-          </ul>
+        <div class="mock-chip" aria-hidden="true">
+          <div class="chip-bar"></div>
+          <strong>One link for everything.</strong>
+          <span>Services, prices, hours, location &amp; contact — together at last.</span>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
+  <div class="strip">
+    <div class="wrap strip-inner">
+      <div class="strip-item reveal"><div class="num">$<span class="count" data-count="15">0</span></div><strong>a month for new customers</strong><span>regularly $29 on the All-In-One Plan</span></div>
+      <div class="strip-item reveal" data-delay="1"><div class="num"><span class="count" data-count="1">0</span></div><strong>link for everything</strong><span>services, prices, hours &amp; contact</span></div>
+      <div class="strip-item reveal" data-delay="2"><div class="num"><span class="count" data-count="3">0</span></div><strong>simple steps</strong><span>tell us, we build, you share</span></div>
+      <div class="strip-item reveal" data-delay="3"><div class="num"><span class="count" data-count="100">0</span>%</div><strong>hosting included</strong><span>no extra bills, no setup headaches</span></div>
+    </div>
   </div>
 
-  <!-- AOS Animation Library -->
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script>AOS.init({duration:800,once:true});</script>
+  <section class="section" id="included">
+    <div class="wrap">
+      <p class="kicker reveal">What's on your site</p>
+      <h2 class="section-title reveal" data-delay="1">Everything a customer needs to <em>choose you</em></h2>
+      <p class="section-sub reveal" data-delay="2">No confusing pages, no clutter. Just the things people look for before they call, visit, or buy — presented beautifully, all in one place.</p>
+      <div class="grid-3">
+        <article class="card reveal"><div class="icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h3>Services or menu</h3><p>What you offer, laid out clean and easy to read — whether that's a full menu, a list of services, or both.</p></article>
+        <article class="card reveal" data-delay="1"><div class="icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M17 6.5c-.8-1-2.7-1.5-5-1.5-3 0-5 1.3-5 3.2 0 4.8 10 2.4 10 7 0 1.9-2 3.3-5 3.3-2.3 0-4.2-.6-5-1.6"/></svg></div><h3>Prices, up front</h3><p>Clear pricing so customers know what to expect — and feel confident reaching out instead of guessing.</p></article>
+        <article class="card reveal" data-delay="2"><div class="icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Hours &amp; location</h3><p>When you're open and exactly where to find you — so nobody drives over to a closed door.</p></article>
+        <article class="card reveal"><div class="icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></div><h3>Easy contact</h3><p>Your phone, message links, and directions — one tap and a customer is on their way to you.</p></article>
+        <article class="card reveal" data-delay="1"><div class="icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.4-4.4a2 2 0 0 0-2.8 0L6 18"/></svg></div><h3>Photos that sell</h3><p>Your food, your work, your shop — real photos of what makes your business one of a kind.</p></article>
+        <article class="card reveal" data-delay="2"><div class="icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3>Built for Google</h3><p>Keywords and search essentials built in, so nearby customers can find you when they search for what you do.</p><span class="tag">Hosting included</span></article>
+      </div>
+    </div>
+  </section>
 
+  <div class="wrap" aria-hidden="true"><div class="flow-line reveal"></div></div>
+
+  <section class="section" id="preview">
+    <div class="wrap">
+      <div class="center">
+        <p class="kicker center reveal">Interactive preview</p>
+        <h2 class="section-title reveal" data-delay="1">See what yours <em>could look like</em></h2>
+        <p class="section-sub reveal" data-delay="2">Tap a business type and watch the preview change. Every Yementi.io site is shaped around your business — these are simply examples to spark ideas.</p>
+      </div>
+      <div class="preview-shell reveal" data-delay="2">
+        <div class="preview-tabs" role="tablist" aria-label="Example website previews">
+          <button class="tab-btn" role="tab" id="tab-cafe" aria-selected="true" aria-controls="panel-cafe">☕ Café</button>
+          <button class="tab-btn" role="tab" id="tab-salon" aria-selected="false" aria-controls="panel-salon" tabindex="-1">✂ Salon</button>
+          <button class="tab-btn" role="tab" id="tab-trades" aria-selected="false" aria-controls="panel-trades" tabindex="-1">🔧 Trades</button>
+        </div>
+        <p class="preview-note">Example previews with placeholder details — yours will feature your name, your offerings, and your photos.</p>
+        <div class="preview-stage">
+          <div class="preview-panel active" role="tabpanel" id="panel-cafe" aria-labelledby="tab-cafe">
+            <div class="site-mock">
+              <div class="site-hero cafe"><div class="s-kicker">Example preview · Café</div><h3>The Corner Café</h3><p>Fresh coffee, warm pastries, and a sunny corner to slow down in. Come say hello.</p><span class="s-btn">See the Menu</span></div>
+              <div class="site-cols">
+                <div class="site-col"><h4>Menu highlights</h4>
+                  <div class="menu-row"><span>Signature Latte<small>Espresso, steamed milk, house syrup</small></span><b>$4.75</b></div>
+                  <div class="menu-row"><span>Blueberry Muffin<small>Baked fresh every morning</small></span><b>$3.50</b></div>
+                  <div class="menu-row"><span>Garden Breakfast Plate<small>Eggs, greens &amp; sourdough toast</small></span><b>$11.95</b></div>
+                  <div class="menu-row"><span>Iced Sweet Tea<small>Classic Southern style</small></span><b>$2.95</b></div>
+                </div>
+                <div class="site-col"><h4>Hours &amp; location</h4>
+                  <div class="info-row"><span>Mon – Fri</span><b>7am – 4pm</b></div>
+                  <div class="info-row"><span>Saturday</span><b>8am – 3pm</b></div>
+                  <div class="info-row"><span>Sunday</span><b>Closed</b></div>
+                  <div class="info-row"><span>Find us</span><b>123 Main Street</b></div>
+                  <div class="info-row"><span>Contact</span><b>Tap to call</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="preview-panel" role="tabpanel" id="panel-salon" aria-labelledby="tab-salon" hidden>
+            <div class="site-mock">
+              <div class="site-hero salon"><div class="s-kicker">Example preview · Salon</div><h3>Glow Studio Salon</h3><p>Cuts, color, and styling that bring out your best — in a space that feels like a deep breath.</p><span class="s-btn">See Services</span></div>
+              <div class="site-cols">
+                <div class="site-col"><h4>Services &amp; prices</h4>
+                  <div class="menu-row"><span>Cut &amp; Style<small>Wash, cut, and finish</small></span><b>from $45</b></div>
+                  <div class="menu-row"><span>Full Color<small>All-over color with gloss</small></span><b>from $85</b></div>
+                  <div class="menu-row"><span>Highlights<small>Partial or full, your call</small></span><b>from $95</b></div>
+                  <div class="menu-row"><span>Blowout<small>Smooth, bouncy, photo-ready</small></span><b>$35</b></div>
+                </div>
+                <div class="site-col"><h4>Hours &amp; location</h4>
+                  <div class="info-row"><span>Tue – Fri</span><b>9am – 6pm</b></div>
+                  <div class="info-row"><span>Saturday</span><b>9am – 4pm</b></div>
+                  <div class="info-row"><span>Sun – Mon</span><b>Closed</b></div>
+                  <div class="info-row"><span>Find us</span><b>456 Oak Avenue</b></div>
+                  <div class="info-row"><span>Contact</span><b>Tap to call</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="preview-panel" role="tabpanel" id="panel-trades" aria-labelledby="tab-trades" hidden>
+            <div class="site-mock">
+              <div class="site-hero trades"><div class="s-kicker">Example preview · Trades</div><h3>ProFix Home Repair</h3><p>Honest work, fair prices, and a crew that shows up when they say they will.</p><span class="s-btn">See What We Do</span></div>
+              <div class="site-cols">
+                <div class="site-col"><h4>Services</h4>
+                  <div class="menu-row"><span>General Repairs<small>Doors, drywall, fixtures &amp; more</small></span><b>Free estimate</b></div>
+                  <div class="menu-row"><span>Kitchen Refresh<small>Cabinets, counters &amp; tile</small></span><b>Free estimate</b></div>
+                  <div class="menu-row"><span>Deck &amp; Fence Work<small>Builds, repairs &amp; staining</small></span><b>Free estimate</b></div>
+                  <div class="menu-row"><span>Painting<small>Interior &amp; exterior</small></span><b>Free estimate</b></div>
+                </div>
+                <div class="site-col"><h4>Hours &amp; location</h4>
+                  <div class="info-row"><span>Mon – Fri</span><b>8am – 6pm</b></div>
+                  <div class="info-row"><span>Saturday</span><b>9am – 2pm</b></div>
+                  <div class="info-row"><span>Sunday</span><b>Closed</b></div>
+                  <div class="info-row"><span>Service area</span><b>Local &amp; nearby</b></div>
+                  <div class="info-row"><span>Contact</span><b>Tap to call</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="preview-cta">
+          <p>Like the look? Yours can be ready by tomorrow.</p>
+          <a class="btn btn-primary magnetic" href="#get-started">Start mine for $15/mo <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="how">
+    <div class="wrap">
+      <p class="kicker reveal">How it works</p>
+      <h2 class="section-title reveal" data-delay="1">Simple from <em>start to finish</em></h2>
+      <p class="section-sub reveal" data-delay="2">You don't need to know anything about websites. That's our job. Here's all it takes:</p>
+      <div class="steps">
+        <div class="step reveal"><div class="step-num">1</div><h3>Tell us about your business</h3><p>Your services or menu, prices, hours, and location. A few minutes is all we need to get started.</p></div>
+        <div class="step reveal" data-delay="1"><div class="step-num">2</div><h3>We build your site</h3><p>Clean, modern, and made to look gorgeous on phones. Most sites are ready by end of business day tomorrow.</p></div>
+        <div class="step reveal" data-delay="2"><div class="step-num">3</div><h3>Share your one link</h3><p>Post it, print it, send it. Customers find everything in one place — and know exactly how to reach you.</p></div>
+      </div>
+      <h3 class="reveal" style="font-size:1.6rem;margin-top:60px">Made for businesses like yours</h3>
+      <p class="reveal" data-delay="1" style="color:var(--muted);margin-top:10px;max-width:620px;line-height:1.7">If customers look you up before they visit, you need a website. Yementi.io is built for local businesses of every kind:</p>
+      <div class="chips reveal" data-delay="2">
+        <span class="chip">Restaurants &amp; food trucks</span><span class="chip">Barbers &amp; salons</span><span class="chip">Auto shops</span>
+        <span class="chip">Bakeries &amp; cafés</span><span class="chip">Shops &amp; boutiques</span><span class="chip">Churches</span>
+        <span class="chip">Cleaners &amp; home services</span><span class="chip">Fitness &amp; studios</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="center">
+        <p class="kicker center reveal">Pricing</p>
+        <h2 class="section-title reveal" data-delay="1">One plan. <em>One low price.</em></h2>
+        <p class="section-sub reveal" data-delay="2">No big upfront bill. No separate hosting fees. Just everything you need to get online, for less than a tank of gas.</p>
+      </div>
+      <div class="pricing-wrap reveal" data-delay="2">
+        <div class="price-card">
+          <div class="price-top"><div class="plan">All-In-One Plan</div><div class="for">★ Introductory offer for new customers</div></div>
+          <div class="price-main">
+            <div class="price-was">Regularly <s>$29/month</s></div>
+            <div class="price-huge"><span class="dollar">$</span><span class="amount">15</span><span class="per">/month</span></div>
+            <div><span class="price-save">New customers save $14 every month</span></div>
+            <p class="price-note"><strong>Hosting included.</strong> One monthly price covers your whole website — design, hosting, and care.</p>
+          </div>
+          <div class="includes"><ul>
+            <li><span class="check">✓</span><span>Your own website &amp; link<small>Services or menu, prices, hours, location &amp; contact</small></span></li>
+            <li><span class="check">✓</span><span>Hosting included<small>Online and ready for customers, no extra fees</small></span></li>
+            <li><span class="check">✓</span><span>Beautiful on every phone<small>Where most customers will find you first</small></span></li>
+            <li><span class="check">✓</span><span>Keywords &amp; search built in<small>Helps you show up on Google for what you do</small></span></li>
+            <li><span class="check">✓</span><span>Photos of your work<small>Your food, your craft, your space — front and center</small></span></li>
+            <li><span class="check">✓</span><span>Ready fast<small>Up by end of business day tomorrow</small></span></li>
+          </ul></div>
+          <div class="price-cta">
+            <a class="btn btn-primary magnetic" href="#get-started">Get Started for $15/mo <span class="arrow" aria-hidden="true">→</span></a>
+            <p class="price-fine">$15/month introductory price for new customers on the All-In-One Plan. Hosting included.</p>
+          </div>
+        </div>
+        <p class="price-under">Not sure yet? <strong>Start below</strong> — tell us about your business and we'll take it from there.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="faq">
+    <div class="wrap">
+      <div class="center">
+        <p class="kicker center reveal">Common questions</p>
+        <h2 class="section-title reveal" data-delay="1">Fair questions, <em>straight answers</em></h2>
+      </div>
+      <div class="faq reveal" data-delay="2">
+        <div class="faq-item"><button class="faq-q" aria-expanded="false">What does the $15/month cover?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><p>Everything in the All-In-One Plan: your website, hosting, and built-in keywords and search essentials so customers can find you on Google. The $15/month price is our introductory offer for new customers — the plan is regularly $29/month.</p></div></div>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false">What goes on my website?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><p>The essentials your customers look for: your services or menu, prices, hours, location, contact info, and photos of your work. Clean, simple, and easy to read on any phone.</p></div></div>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false">How fast can my site be ready?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><p>Fast. Once we have your business details, your site can be up and running by end of business day tomorrow.</p></div></div>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false">Will people find me on Google?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><p>That's the idea. Every Yementi.io site is built with keywords and search essentials for what you do and where you are, helping you show up when nearby customers search.</p></div></div>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false">I'm not good with technology. Is this for me?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><p>Yes — Yementi.io is made for busy business owners, not tech people. You run your business. We handle the website, the hosting, and everything behind the scenes.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="get-started">
+    <div class="signature">
+      <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="wrap signature-inner">
+        <div class="logo-disc logo-sig-disc reveal" aria-hidden="true"><span>Y</span></div>
+        <span class="logo-word logo-sig-word reveal" data-delay="1">YEMENTI.IO</span>
+        <p class="reveal" data-delay="2">Everything you need to get online — beautifully, simply, and for $15 a month.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="contact-band reveal">
+        <div class="contact-copy">
+          <h2>Ready to get online for <em>$15/month?</em></h2>
+          <p class="lede">Tell us a little about your business and we'll get started. Your site could be live by end of business day tomorrow.</p>
+          <ul class="contact-points">
+            <li><span class="check">✓</span> <span><strong style="color:#fff">For businesses everywhere</strong> — wherever your customers are</span></li>
+            <li><span class="check">✓</span> <span><strong style="color:#fff">No pressure</strong> — tell us about your business, ask anything you like</span></li>
+            <li><span class="check">✓</span> <span><strong style="color:#fff">One link for everything</strong> — services, prices, hours, location, contact</span></li>
+          </ul>
+        </div>
+        <form class="form" id="startForm" novalidate>
+          <h3>Get started</h3>
+          <p>Tell us about your business — it takes about a minute.</p>
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="e.g. Jordan Smith" /></div>
+          <div class="field"><label for="f-biz">Business name</label><input id="f-biz" name="business" type="text" autocomplete="organization" placeholder="e.g. Smith's Auto Repair" /></div>
+          <div class="field"><label for="f-contact">Email or phone</label><input id="f-contact" name="contact" type="text" autocomplete="email" placeholder="Best way to reach you" /></div>
+          <div class="field"><label for="f-notes">Tell us about your business <span style="color:var(--muted);font-weight:500">(short message)</span></label><textarea id="f-notes" name="notes" placeholder="What you do, your hours, what you'd love on your site…"></textarea></div>
+          <button class="btn btn-primary" type="submit">Get Started — $15/mo <span class="arrow" aria-hidden="true">→</span></button>
+          <div class="form-success" id="formSuccess" aria-live="polite">
+            <div class="logo-disc success-disc" aria-hidden="true"><span>✓</span></div>
+            <strong>You're on your way!</strong>
+            <p>Thanks for telling us about your business. Copy your message below and send it to Yementi.io — we'll take it from there and get your site ready by tomorrow.</p>
+            <pre id="resultText"></pre>
+            <button class="copy-btn" type="button" id="copyBtn">Copy my message</button>
+            <p class="copy-note" id="copyNote">One tap copies everything, ready to paste wherever you reach out.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <a class="logo logo-foot" href="#top" aria-label="Yementi.io home"><span class="logo-disc" aria-hidden="true"><span>Y</span></span><span class="logo-word">YEMENTI.IO</span></a>
+        <p>Everything you need to get online. Beautiful, simple websites for small businesses everywhere — $15/month for new customers, hosting included.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#included">What's included</a><a href="#preview">Preview</a><a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a><a href="#get-started">Get started</a><a href="https://yementi.io/login">Log In</a>
+      </nav>
+    </div>
+    <div class="flow-line" style="margin-top:34px" aria-hidden="true"></div>
+    <p class="footer-base">© <span id="year"></span> Yementi.io · Everything you need to get online</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("year").textContent = new Date().getFullYear();
+  var header = document.getElementById("siteHeader");
+  function onScroll(){ header.classList.toggle("scrolled", window.scrollY > 24); }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+  var revealEls = document.querySelectorAll(".reveal:not(.in)");
+  if (reduced || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
+      });
+    }, {threshold: 0.12, rootMargin: "0px 0px -6% 0px"});
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+  var counters = document.querySelectorAll(".count");
+  function runCounter(el){
+    var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+    if (reduced) { el.textContent = target; return; }
+    var start = null, dur = 1300;
+    function tick(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased);
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  if ("IntersectionObserver" in window && !reduced) {
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) { runCounter(entry.target); cio.unobserve(entry.target); }
+      });
+    }, {threshold: 0.5});
+    counters.forEach(function(el){ cio.observe(el); });
+  } else { counters.forEach(runCounter); }
+  var stage = document.getElementById("mockStage");
+  var tilt = document.getElementById("mockTilt");
+  if (stage && tilt && !reduced && window.matchMedia("(hover: hover)").matches) {
+    stage.addEventListener("mousemove", function(e){
+      var r = stage.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      tilt.style.transform = "rotateY(" + (x * 9) + "deg) rotateX(" + (-y * 8) + "deg)";
+    });
+    stage.addEventListener("mouseleave", function(){ tilt.style.transform = ""; });
+  }
+  if (!reduced && window.matchMedia("(hover: hover)").matches) {
+    document.querySelectorAll(".magnetic").forEach(function(btn){
+      btn.addEventListener("mousemove", function(e){
+        var r = btn.getBoundingClientRect();
+        var x = e.clientX - r.left - r.width / 2;
+        var y = e.clientY - r.top - r.height / 2;
+        btn.style.transform = "translate(" + (x * 0.14) + "px," + (y * 0.22 - 2) + "px)";
+      });
+      btn.addEventListener("mouseleave", function(){ btn.style.transform = ""; });
+    });
+  }
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+  function selectTab(tab, focus){
+    tabs.forEach(function(t){
+      var selected = t === tab;
+      t.setAttribute("aria-selected", selected ? "true" : "false");
+      t.tabIndex = selected ? 0 : -1;
+      var panel = document.getElementById(t.getAttribute("aria-controls"));
+      if (panel) {
+        if (selected) { panel.hidden = false; panel.classList.remove("active"); void panel.offsetWidth; panel.classList.add("active"); }
+        else { panel.hidden = true; panel.classList.remove("active"); }
+      }
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function(tab, i){
+    tab.addEventListener("click", function(){ selectTab(tab, false); });
+    tab.addEventListener("keydown", function(e){
+      var next = null;
+      if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+      if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (next) { e.preventDefault(); selectTab(next, true); }
+    });
+  });
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var btn = item.querySelector(".faq-q");
+    var panel = item.querySelector(".faq-a");
+    btn.addEventListener("click", function(){
+      var isOpen = item.classList.contains("open");
+      document.querySelectorAll(".faq-item.open").forEach(function(other){
+        other.classList.remove("open");
+        other.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+        other.querySelector(".faq-a").style.maxHeight = "0px";
+      });
+      if (!isOpen) {
+        item.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+        panel.style.maxHeight = panel.scrollHeight + "px";
+      }
+    });
+  });
+  var form = document.getElementById("startForm");
+  var success = document.getElementById("formSuccess");
+  var resultText = document.getElementById("resultText");
+  var copyBtn = document.getElementById("copyBtn");
+  var copyNote = document.getElementById("copyNote");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("f-name").value.trim();
+    var biz = document.getElementById("f-biz").value.trim();
+    var contact = document.getElementById("f-contact").value.trim();
+    var notes = document.getElementById("f-notes").value.trim();
+    var lines = ["Hi Yementi.io — I'd like to get started with the $15/month All-In-One Plan for new customers."];
+    if (name) lines.push("Name: " + name);
+    if (biz) lines.push("Business: " + biz);
+    if (contact) lines.push("Email or phone: " + contact);
+    if (notes) lines.push("About my business: " + notes);
+    if (!name && !biz && !contact && !notes) lines.push("(Tell us your business name and the best way to reach you.)");
+    resultText.textContent = lines.join("\n");
+    success.classList.add("show");
+    copyNote.textContent = "One tap copies everything, ready to paste wherever you reach out.";
+    success.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "nearest"});
+  });
+  copyBtn.addEventListener("click", function(){
+    var text = resultText.textContent;
+    function done(){ copyNote.textContent = "Copied! Now just send it to Yementi.io and we'll take it from there."; copyBtn.textContent = "✓ Copied"; setTimeout(function(){ copyBtn.textContent = "Copy my message"; }, 2600); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch (err) { copyNote.textContent = "Select the message above and copy it manually."; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else { fallback(); }
+  });
+})();
+</script>
 </body>
 </html>
