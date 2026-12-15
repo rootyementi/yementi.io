@@ -455,10 +455,10 @@
 
   <div class="strip">
     <div class="wrap strip-inner">
-      <div class="strip-item reveal"><div class="num">$<span class="count" data-count="15">0</span></div><strong>a month for new customers</strong><span>regularly $29 on the All-In-One Plan</span></div>
-      <div class="strip-item reveal" data-delay="1"><div class="num"><span class="count" data-count="1">0</span></div><strong>link for everything</strong><span>services, prices, hours &amp; contact</span></div>
-      <div class="strip-item reveal" data-delay="2"><div class="num"><span class="count" data-count="3">0</span></div><strong>simple steps</strong><span>tell us, we build, you share</span></div>
-      <div class="strip-item reveal" data-delay="3"><div class="num"><span class="count" data-count="100">0</span>%</div><strong>hosting included</strong><span>no extra bills, no setup headaches</span></div>
+      <div class="strip-item reveal"><div class="num">$<span class="count" data-count="15">15</span></div><strong>a month for new customers</strong><span>regularly $29 on the All-In-One Plan</span></div>
+      <div class="strip-item reveal" data-delay="1"><div class="num"><span class="count" data-count="1">1</span></div><strong>link for everything</strong><span>services, prices, hours &amp; contact</span></div>
+      <div class="strip-item reveal" data-delay="2"><div class="num"><span class="count" data-count="3">3</span></div><strong>simple steps</strong><span>tell us, we build, you share</span></div>
+      <div class="strip-item reveal" data-delay="3"><div class="num"><span class="count" data-count="100">100</span>%</div><strong>hosting included</strong><span>no extra bills, no setup headaches</span></div>
     </div>
   </div>
 
@@ -728,6 +728,7 @@
     requestAnimationFrame(tick);
   }
   if ("IntersectionObserver" in window && !reduced) {
+    counters.forEach(function(el){ el.textContent = "0"; });
     var cio = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
         if (entry.isIntersecting) { runCounter(entry.target); cio.unobserve(entry.target); }
