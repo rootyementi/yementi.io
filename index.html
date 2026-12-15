@@ -360,6 +360,14 @@
     .reveal{opacity:1;transform:none}
     .mock-float-anim,.mock-chip{animation:none}
   }
+
+  .site-hero{position:relative;background-size:cover;background-position:center;color:#fff}
+  .site-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,15,35,.82),rgba(5,15,35,.35))}
+  .site-hero>*{position:relative;z-index:1}
+  .photo-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 18px 4px}
+  .photo-strip img{width:100%;height:118px;object-fit:cover;border-radius:12px;display:block}
+  @media (max-width:560px){.photo-strip img{height:82px}}
+  .site-badge{display:inline-block;background:rgba(255,255,255,.92);color:#0B1B33;font-weight:800;font-size:.78rem;padding:6px 12px;border-radius:999px;margin-top:12px}
 </style>
 </head>
 <body>
@@ -373,6 +381,7 @@
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">Questions</a>
+      <a href="https://yementi.io/login" style="font-weight:700;border:1.5px solid #E2E8F0;padding:10px 20px;border-radius:999px;margin-left:8px;background:#fff">Log In</a>
       <a class="get-started-link" href="#get-started">Get Started</a>
     </nav>
   </div>
@@ -484,11 +493,11 @@
           <button class="tab-btn" role="tab" id="tab-salon" aria-selected="false" aria-controls="panel-salon" tabindex="-1">✂ Salon</button>
           <button class="tab-btn" role="tab" id="tab-trades" aria-selected="false" aria-controls="panel-trades" tabindex="-1">🔧 Trades</button>
         </div>
-        <p class="preview-note">Example previews with placeholder details — yours will feature your name, your offerings, and your photos.</p>
+        <p class="preview-note">Example previews with made-up names and stock photos — yours will feature your real name, your offerings, and your photos.</p>
         <div class="preview-stage">
           <div class="preview-panel active" role="tabpanel" id="panel-cafe" aria-labelledby="tab-cafe">
             <div class="site-mock">
-              <div class="site-hero cafe"><div class="s-kicker">Example preview · Café</div><h3>The Corner Café</h3><p>Fresh coffee, warm pastries, and a sunny corner to slow down in. Come say hello.</p><span class="s-btn">See the Menu</span></div>
+              <div class="site-hero cafe" style="background-image:url(https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1000&q=80&auto=format&fit=crop)"><div class="s-kicker">Example preview · Café</div><h3>Magnolia Street Café</h3><p>Fresh coffee, warm pastries, and a sunny corner to slow down in. Come say hello.</p><span class="s-btn">See the Menu</span><br><span class="site-badge">★ 4.9 · Family owned</span></div><div class="photo-strip"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1000&q=80&auto=format&fit=crop" alt="Coffee" loading="lazy"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1000&q=80&auto=format&fit=crop" alt="Latte art" loading="lazy"><img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=1000&q=80&auto=format&fit=crop" alt="Cafe interior" loading="lazy"></div>
               <div class="site-cols">
                 <div class="site-col"><h4>Menu highlights</h4>
                   <div class="menu-row"><span>Signature Latte<small>Espresso, steamed milk, house syrup</small></span><b>$4.75</b></div>
@@ -508,7 +517,7 @@
           </div>
           <div class="preview-panel" role="tabpanel" id="panel-salon" aria-labelledby="tab-salon" hidden>
             <div class="site-mock">
-              <div class="site-hero salon"><div class="s-kicker">Example preview · Salon</div><h3>Glow Studio Salon</h3><p>Cuts, color, and styling that bring out your best — in a space that feels like a deep breath.</p><span class="s-btn">See Services</span></div>
+              <div class="site-hero salon" style="background-image:url(https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1000&q=80&auto=format&fit=crop)"><div class="s-kicker">Example preview · Salon</div><h3>The Velvet Chair Salon</h3><p>Cuts, color, and styling that bring out your best — in a space that feels like a deep breath.</p><span class="s-btn">See Services</span><br><span class="site-badge">★ 5.0 · Walk-ins welcome</span></div><div class="photo-strip"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=1000&q=80&auto=format&fit=crop" alt="Salon styling" loading="lazy"><img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=1000&q=80&auto=format&fit=crop" alt="Hair color" loading="lazy"><img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=1000&q=80&auto=format&fit=crop" alt="Salon chairs" loading="lazy"></div>
               <div class="site-cols">
                 <div class="site-col"><h4>Services &amp; prices</h4>
                   <div class="menu-row"><span>Cut &amp; Style<small>Wash, cut, and finish</small></span><b>from $45</b></div>
@@ -528,7 +537,7 @@
           </div>
           <div class="preview-panel" role="tabpanel" id="panel-trades" aria-labelledby="tab-trades" hidden>
             <div class="site-mock">
-              <div class="site-hero trades"><div class="s-kicker">Example preview · Trades</div><h3>ProFix Home Repair</h3><p>Honest work, fair prices, and a crew that shows up when they say they will.</p><span class="s-btn">See What We Do</span></div>
+              <div class="site-hero trades" style="background-image:url(https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=1000&q=80&auto=format&fit=crop)"><div class="s-kicker">Example preview · Trades</div><h3>Hammer &amp; Pine Home Repair</h3><p>Honest work, fair prices, and a crew that shows up when they say they will.</p><span class="s-btn">See What We Do</span><br><span class="site-badge">★ 4.9 · Free estimates</span></div><div class="photo-strip"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1000&q=80&auto=format&fit=crop" alt="Home repair work" loading="lazy"><img src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?w=1000&q=80&auto=format&fit=crop" alt="Tools" loading="lazy"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1000&q=80&auto=format&fit=crop" alt="Finished project" loading="lazy"></div>
               <div class="site-cols">
                 <div class="site-col"><h4>Services</h4>
                   <div class="menu-row"><span>General Repairs<small>Doors, drywall, fixtures &amp; more</small></span><b>Free estimate</b></div>
@@ -826,6 +835,5 @@
   });
 })();
 </script>
-<!-- deploy-test-1342 -->
 </body>
 </html>
